@@ -590,11 +590,9 @@ class TranscriptionDialog(ServiceDialog):
         self.threshold.setEnabled(not self.busy and not midi and not native)
         self.param_form.setRowVisible(self.threshold, not native and not midi)
         self.ornaments.setEnabled(not self.busy and not native and not midi)
+        self.param_form.setRowVisible(self.ornaments, not native and not midi)
         self.ornaments.setToolTip(
-            '不适用：保留原始音符事件。此后端不进行旧式音高平滑；音频结果仍受最短音符过滤影响。'
-            if native or midi else
             '装饰音是倚音、短经过音等旋律细节。简化会平滑短暂音高抖动或八度毛刺；保留会留下更多细节，也可能留下误识别。仍受最短音符过滤影响，不增加和弦。')
-        self.param_form.labelForField(self.ornaments).setText('装饰音（不适用）' if native or midi else '装饰音')
         self.minimum.setEnabled(not self.busy and not midi)
         self.save.setText('再次保存到曲库' if self.saved else '保存到曲库')
         missing = self.song is not None and not (self.source_dir and

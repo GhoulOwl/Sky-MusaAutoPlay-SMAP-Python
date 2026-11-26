@@ -140,7 +140,7 @@ def test_rich_refinement_protects_outside_notes_and_keeps_provenance():
     assert all(n.extra.get('evidenceEvents') for n in candidate.score.notes if n.extra.get('generated'))
 
 
-def test_rich_ui_mode_roundtrip_and_native_ornament_hint(qtbot, tmp_path, monkeypatch):
+def test_rich_ui_mode_roundtrip_and_hidden_native_ornaments(qtbot, tmp_path, monkeypatch):
     from test_transcription_ui import window_and_dialog
 
     from autoskyplay.netease import NeteaseSong
@@ -151,7 +151,7 @@ def test_rich_ui_mode_roundtrip_and_native_ornament_hint(qtbot, tmp_path, monkey
     dialog.generation_mode.setCurrentIndex(dialog.generation_mode.findData('rich_chords'))
     dialog.remap()
     assert dialog.parameters()['mode'] == 'rich_chords'
-    assert not dialog.ornaments.isEnabled() and '不适用' in dialog.ornaments.toolTip()
+    assert not dialog.ornaments.isEnabled() and not dialog.param_form.isRowVisible(dialog.ornaments)
     before = dialog.draft_id
     dialog.edited = True
     dialog.persist_draft()

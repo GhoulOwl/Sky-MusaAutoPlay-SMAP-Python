@@ -56,11 +56,13 @@ def test_trial_range_and_missing_engine_are_clear(qtbot, tmp_path, monkeypatch):
 
 def test_remap_save_and_close_do_not_overwrite_existing_scores(qtbot, tmp_path, monkeypatch):
     window, dialog = window_and_dialog(qtbot, tmp_path, monkeypatch)
+    assert not dialog.param_form.isRowVisible(dialog.ornaments)
     dialog.song = NeteaseSong("1", "Example", "Artist", "Album", "")
     frequency = np.full(100, 440.)
     dialog.result = PitchResult(frequency, np.full(100, .9), np.full(100, -20.), np.zeros(100),
                                 duration_ms=1000, metadata={"source_start": 60, "is_trial": True})
     dialog.remap()
+    assert dialog.param_form.isRowVisible(dialog.ornaments) and dialog.ornaments.isEnabled()
     assert dialog.edit.isEnabled() and dialog.save.isEnabled()
     original = dialog.result.frequency.copy()
     dialog.auto_shift.setChecked(False)
